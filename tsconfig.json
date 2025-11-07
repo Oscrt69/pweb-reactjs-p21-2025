@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    /* ===== BASIC CONFIGURATION ===== */
+    "target": "ESNext",                      // Versi JavaScript output (modern)
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],// Agar bisa akses API browser modern
+    "allowJs": false,                        // Jangan izinkan file .js di-compile
+    "skipLibCheck": true,                    // Lebih cepat build, abaikan type check dep
+    "esModuleInterop": true,                 // Memudahkan import/export default
+    "allowSyntheticDefaultImports": true,    // Izinkan import default meski tidak ada di JS
+    "strict": true,                          // Mode ketat TypeScript
+    "forceConsistentCasingInFileNames": true,// Hindari case sensitivity di import path
+
+    /* ===== JSX / REACT CONFIGURATION ===== */
+    "jsx": "react-jsx",                      // Gunakan transform JSX modern (React 17+)
+    "module": "ESNext",                      // Modul ECMAScript
+    "moduleResolution": "Node",              // Resolusi modul gaya Node.js
+
+    /* ===== PATHS & OUTPUT ===== */
+    "resolveJsonModule": true,               // Izinkan import file JSON
+    "isolatedModules": true,                 // Dibutuhkan oleh React Vite
+    "noEmit": true,                          // Tidak hasilkan file JS saat build TS
+    "outDir": "dist",                        // Folder output (opsional)
+    "baseUrl": ".",                          // Akar untuk path alias (jika dipakai)
+    "paths": {
+      "@/*": ["src/*"]                       // Contoh alias path opsional
+    }
+  },
+  "include": ["src"],                        // Folder yang disertakan untuk compile
+  "exclude": ["node_modules"]                // Abaikan folder ini
+}
